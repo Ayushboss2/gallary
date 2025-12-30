@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Gallery specific */
+    --gallery-surface: 0 0% 98%;
+    --gallery-overlay: 0 0% 0%;
+    --gallery-overlay-foreground: 0 0% 100%;
+    --gallery-selection: 217 91% 60%;
+    --gallery-shimmer: 0 0% 92%;
+    --gallery-shimmer-highlight: 0 0% 98%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 217 91% 60%;
+
+    /* Gallery specific dark */
+    --gallery-surface: 0 0% 7%;
+    --gallery-overlay: 0 0% 0%;
+    --gallery-overlay-foreground: 0 0% 100%;
+    --gallery-selection: 217 91% 60%;
+    --gallery-shimmer: 0 0% 12%;
+    --gallery-shimmer-highlight: 0 0% 18%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .gallery-grid {
+    @apply grid gap-0.5;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .gallery-thumbnail {
+    @apply relative aspect-square overflow-hidden cursor-pointer;
+    @apply transition-transform duration-200;
+  }
+
+  .gallery-thumbnail:hover {
+    @apply z-10;
+  }
+
+  .gallery-thumbnail img {
+    @apply w-full h-full object-cover;
+    @apply transition-transform duration-300;
+  }
+
+  .gallery-thumbnail:hover img {
+    @apply scale-105;
+  }
+
+  .gallery-date-header {
+    @apply sticky top-0 z-20 px-4 py-3;
+    @apply bg-background/90 backdrop-blur-md;
+    @apply text-sm font-semibold text-foreground;
+    @apply border-b border-border/50;
+  }
+
+  .gallery-overlay-controls {
+    @apply flex items-center justify-between px-4 py-3;
+    @apply bg-gradient-to-b from-black/60 to-transparent;
+    @apply transition-opacity duration-300;
+  }
+
+  .gallery-overlay-bottom {
+    @apply flex items-center justify-around px-4 py-3;
+    @apply bg-gradient-to-t from-black/60 to-transparent;
+    @apply transition-opacity duration-300;
+  }
+
+  .gallery-icon-button {
+    @apply p-2 rounded-full;
+    @apply text-white/90 hover:text-white;
+    @apply hover:bg-white/10 active:bg-white/20;
+    @apply transition-all duration-200;
+    min-width: 44px;
+    min-height: 44px;
+    @apply flex items-center justify-center;
+  }
+
+  .gallery-shimmer {
+    @apply animate-shimmer bg-gradient-to-r;
+    background-size: 200% 100%;
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--gallery-shimmer)) 0%,
+      hsl(var(--gallery-shimmer-highlight)) 50%,
+      hsl(var(--gallery-shimmer)) 100%
+    );
+  }
+
+  .selection-checkbox {
+    @apply absolute top-2 left-2 z-10;
+    @apply w-6 h-6 rounded-full border-2 border-white;
+    @apply bg-black/30 backdrop-blur-sm;
+    @apply flex items-center justify-center;
+    @apply transition-all duration-200;
+  }
+
+  .selection-checkbox.selected {
+    @apply bg-primary border-primary;
+  }
+}
+
+@layer utilities {
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite linear;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
